@@ -77,6 +77,13 @@ def build_tuxing_one(type,debug=False):
 	elif name == '3days_dis_qifei_1':
 		eva = try_parse_3days_dis_qifei_1(type)
 
+	elif name in [ 'chaoduan_jiasu','chaoduan_jiasu1','chaoduan_jiasu_1' ]:
+		eva = try_parse_chaoduan_jiasu_1(type)
+	elif name in [ 'jiasu','jiasu1' ]:
+		eva = try_parse_jiasu_1(type)
+	elif name == 'jiasu2':
+		eva = try_parse_jiasu_2(type)
+
 	elif name == 'good':
 		eva = try_parse_good_1(type)
 	elif name == 'good2':
@@ -197,6 +204,21 @@ def try_parse_3days_dis_jiasu_1(type):
 def try_parse_3days_dis_jiasu_2(type):
 	from eva.tuxing.days_dis_jiasus_1 import Days3DisJiasu_2Eva
 	return Days3DisJiasu_2Eva()
+
+# example: tx:chaoduan_jiasu
+def try_parse_chaoduan_jiasu_1(type):
+	from eva.tuxing.chaoduan_jiasus_1 import ChaoduanJiasu_1Eva
+	return ChaoduanJiasu_1Eva()
+
+# example: tx:jiasu
+def try_parse_jiasu_1(type):
+	from eva.tuxing.jiasus_1 import Jiasu_1Eva
+	return Jiasu_1Eva()
+
+# example: tx:jiasu2
+def try_parse_jiasu_2(type):
+	from eva.tuxing.jiasus_1 import Jiasu_2Eva
+	return Jiasu_2Eva()
 
 
 # example: tx:3days_dis_up_2
