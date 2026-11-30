@@ -11,6 +11,7 @@ time_str=#
 mode='now'
 operate='flush'
 ignore_cache=0
+spacing='0'
 
 if [ $# -lt 1 ]
 then
@@ -41,6 +42,10 @@ do
 		shift
 		ignore_cache=$1
 		;;
+	-spacing | --spacing | -space | --space)
+                shift
+                spacing=$1
+                ;;
 	-help | --help)
 		echo Usage: sh/buyer/run_xls_template.sh xls template [--day ]
 		echo ""
@@ -70,8 +75,8 @@ file="$cur_dir/engine/caop/buyer/template/xx_$template.buyer.properties"
 
 if [ -f "$file" ]
 then
-	echo python engine/caop/buyer/jtemp/template_cli.py run_xls_template $xls $template --day $day --mode $mode --time_str $time_str --ignore_cache $ignore_cache --operate $operate
-	python engine/caop/buyer/jtemp/template_cli.py run_xls_template $xls $template --day $day --mode $mode --time_str $time_str --ignore_cache $ignore_cache --operate $operate
+	echo python engine/caop/buyer/jtemp/template_cli.py run_xls_template $xls $template --day $day --mode $mode --time_str $time_str --ignore_cache $ignore_cache --operate $operate --spacing $spacing
+	python engine/caop/buyer/jtemp/template_cli.py run_xls_template $xls $template --day $day --mode $mode --time_str $time_str --ignore_cache $ignore_cache --operate $operate --spacing $spacing
 	exit 2
 fi
 
