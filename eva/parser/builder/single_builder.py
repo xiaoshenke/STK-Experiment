@@ -53,6 +53,8 @@ def build_single_one(type,debug=False):
 		eva = try_parse_dban_size(type)
 	elif type.startswith( 'ban_size' ) or type.startswith('ban:') or type.startswith('ban.at'):
 		eva = try_parse_ban_size(type) 
+	elif type.startswith( 'jinz' ) or type.startswith( 'jingz' ):
+		eva = try_parse_jingz_eva(type)
 	elif type.startswith( 'jinji' ) or type.startswith( 'jingji' ):
 		eva = try_parse_jinji_eva(type)
 	#elif type.startswith( 'zhusheng' ) or type.startswith( 'zhushen' ):
@@ -210,6 +212,8 @@ def build_single_one(type,debug=False):
 	#	eva = try_parse_upma(type)
 	elif type.startswith('name'):
 		eva = try_parse_name(type)
+	elif type.startswith('big_amount'):
+		eva = try_parse_big_amount(type)
 	elif type.startswith('amount'):
 		eva = try_parse_amount(type)
 	elif type.startswith('shizhi'):
@@ -255,8 +259,6 @@ def build_single_one(type,debug=False):
 		eva = try_parse_tover_eva(type)
 	elif type.startswith('pb'):
 		eva = try_parse_pb_eva(type)
-	elif type.startswith('shizhi'):
-		eva = try_parse_shizhi_eva(type)
 	elif type.startswith( 'low_pull' ) or type.startswith( 'lowpull' ) or type.startswith( 'lpull' ):
 		eva = try_parse_low_pull_eva(type)
 	elif name == 'tpull' or name.startswith('tpull'):
@@ -769,7 +771,7 @@ def try_parse_qushi_eva2(type):
 	return eva
 
 # example: shizhi:sort_by_shizhi=
-def try_parse_shizhi_eva(type):
+def try_parse_shizhi(type):
 	from eva.evas.shizhi_eva import ShizhiEva
 	eva = ShizhiEva()
 	params = type.split(':')
@@ -780,6 +782,10 @@ def try_parse_shizhi_eva(type):
 		elif k[0] == 'sort_by_shizhi':
 			b = True if k[1] in ['true','TRUE','True'] else False
 			eva.set_sort_by_shizhi(b)
+		elif k[0] in [ 'min','min_shizhi' ]:
+			eva.set_min_shizhi(float(k[1]))
+		elif k[0] in [ 'max','max_shizhi' ]:
+                        eva.set_max_shizhi(float(k[1]))
 	return eva
 
 # example: pb:
@@ -1007,9 +1013,9 @@ def try_parse_huiluo(type):
 	return eva
 
 # example: shizhi
-def try_parse_shizhi(type):
-	from eva.wrap.shizhi_eva import ShizhiEva
-	return ShizhiEva()
+#def try_parse_shizhi(type):
+#	from eva.wrap.shizhi_eva import ShizhiEva
+#	return ShizhiEva()
 
 # example: xt_higher
 def try_parse_xt_higher_eva(type):
@@ -1293,6 +1299,13 @@ def try_parse_rzq2(type):
 			eva.set_min_pchg(float(k[1]))
 		elif k[0] == 'mode':
 			eva.set_mode(k[1])
+	return eva
+
+# example: jingz
+def try_parse_jingz_eva(type):
+	from eva.list.jingz_eva import JingzEva
+	eva = JingzEva()
+
 	return eva
 
 # example: jinji
@@ -1866,6 +1879,12 @@ def try_parse_drop_eva(type):
                 #else:
 		#	raise Exception("fail to parse %s,param:%s"%(type,k))
         return eva
+
+# example: big_amount
+def try_parse_big_amount(type):
+	from eva.list.big_amount_eva import BigAmountEva
+	eva = BigAmountEva()
+	return eva	
 
 # example: amount:mode=:min_amount=
 def try_parse_amount(type):
