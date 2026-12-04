@@ -10,6 +10,7 @@ now=0
 time_str=#
 mode='now'
 pool='0'
+spacing='0'
 operate='flush'
 ignore_cache=0
 chain_id=-1
@@ -39,6 +40,10 @@ do
 		shift
 		pool=$1
 		;;
+	-spacing | --spacing | -space | --space)
+                shift
+                spacing=$1
+                ;;
 	-chain_id | --chain_id | --chain)
 		shift
 		chain_id=$1
@@ -70,5 +75,5 @@ do
 	shift
 done
 
-echo python realtime/observe/chain.py run_template $template --day $day --mode $mode --time_str $time_str --operate $operate --pool $pool
-python realtime/observe/chain.py run_template $template --day $day --mode $mode --time_str $time_str --operate $operate --ignore_cache $ignore_cache --pool $pool
+echo python realtime/observe/chain.py run_template $template --day $day --mode $mode --time_str $time_str --operate $operate --pool $pool --spacing $spacing
+python realtime/observe/chain.py run_template $template --day $day --mode $mode --time_str $time_str --operate $operate --ignore_cache $ignore_cache --pool $pool --spacing $spacing

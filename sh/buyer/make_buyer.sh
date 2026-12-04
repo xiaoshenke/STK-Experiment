@@ -89,5 +89,5 @@ do
 	shift
 done
 
-echo python engine/caop/buyer/cli.py generate $xls $template --day $day --mode $mode --time_str $time_str --chain_id $chain_id --action $action --spacing $spacing
-python engine/caop/buyer/cli.py generate $xls $template --day $day --mode $mode --time_str $time_str --chain_id $chain_id --action $action --spacing $spacing
+echo python engine/caop/buyer/cli.py generate $xls $template --day $day --mode $mode --time_str $time_str --chain_id $chain_id --action $action --spacing $spacing --operate $operate
+python engine/caop/buyer/cli.py generate $xls $template --day $day --mode $mode --time_str $time_str --chain_id $chain_id --action $action --spacing $spacing --operate $operate
