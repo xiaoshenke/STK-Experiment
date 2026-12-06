@@ -19,7 +19,7 @@ basic_eva='0'
 
 if [ $# -lt 2 ]
 then
-	echo Usage: sh/codes/qp/gene/by_xls.sh xls template [--day ] 
+	echo Usage: sh/pool/gene/by_xls.sh xls template [--day ] 
 	exit 2
 fi
 
