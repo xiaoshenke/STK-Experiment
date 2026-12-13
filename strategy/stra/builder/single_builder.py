@@ -23,12 +23,15 @@ def build_single_one(type,debug=False):
 	type = to_str(params,sep=':')
 
 	name = params[0].split('.')[0]
-	#print u'single_builder.build_single_one,name:%s'%(name)
+	#print u'single_builder.build_single_one,name:%s type:%s'%(name,type)
 
 	#if type.startswith('xt'):
 	#	stra = try_parse_xt(type)
 	if type.startswith('tiao'):
 		stra = try_parse_tiao(type)
+	elif type in [ 'comp_db2','auto_db2' ]:
+		stra = try_parse_comp_db2(type)	
+
 	elif type.startswith( 'append_name' ) or type == 'name':
 		stra = try_parse_append_name(type)
 	elif type.startswith('baov') or type.startswith('baol') or type.startswith('bao_v'):
@@ -187,7 +190,6 @@ def build_single_one(type,debug=False):
 
 	elif type.startswith('qushi:') or type == 'qushi':
 		stra = try_parse_qushi(type)
-
 	if not stra:
 		return stra
 
@@ -237,6 +239,11 @@ def _get_bf_len_from(type,bf_len):
 		l = int(type[type.index('.bf')+len('.bf'):])
 	# 根据外部的bf_len是否有效进行计算
 	return l if bf_len<=0 else l+bf_len
+
+# example: comp_db2
+def try_parse_comp_db2(type):
+	from strategy.comp.comp_db2 import CompDb2
+	return CompDb2()
 
 # example: ma_yuanli:min=:max=
 def try_parse_ma_yuanli(type):
@@ -1099,6 +1106,7 @@ def try_parse_hcl(type):
 
 # example cos:len=:min_pchg=:max_pchg=
 def try_parse_cos(type):
+	#print u'inside  try_parse_cos'
 	from strategy.single.abs_cos import AbsCosStrategy
 	stra = AbsCosStrategy()
         params = type.split(':')

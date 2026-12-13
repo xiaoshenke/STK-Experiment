@@ -457,6 +457,8 @@ def build_wrap_alias_one(type,debug=False):
 		stra = try_parse_db33_0(type)
 	elif type == 'db33_1':
 		stra = try_parse_db33_1(type)
+	elif type == 'db32_ban':
+		stra = try_parse_db32_ban(type)
 	elif type in [ 'db32','db32_0' ]:
 		stra = try_parse_db32_0(type)
 	elif type == 'db32_1':
@@ -2476,6 +2478,11 @@ def try_parse_db33_0(type):
 def try_parse_db33_1(type):
 	from strategy.alias.db3s_1 import Db33_1Strategy
 	return Db33_1Strategy()
+
+# example: db32_ban
+def try_parse_db32_ban(type):
+	from strategy.alias.db3s_1 import Db32_BanStrategy
+	return Db32_BanStrategy()
 
 # example: db32
 def try_parse_db32_0(type):
