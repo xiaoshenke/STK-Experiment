@@ -11,6 +11,9 @@ then
 	day=$1
 fi
 
+echo python tool/properties_tool.py init_recorder $day
+python tool/properties_tool.py init_recorder $day
+
 echo python engine/caop/buyer/jtemp/collect_tool.py init_recorder $day
 python engine/caop/buyer/jtemp/collect_tool.py init_recorder $day
 

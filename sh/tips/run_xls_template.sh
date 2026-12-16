@@ -10,6 +10,7 @@ now=0
 time_str=#
 mode='now'
 pool='0'
+bk_pool='0'
 operate='flush'
 with_logic=-1
 ignore_cache=0
@@ -44,8 +45,10 @@ do
 		shift
 		pool=$1
 		;;
-
-
+	-bk_pool | --bk_pool | -origin_bk_pool | --origin_bk_pool)
+		shift
+		bk_pool=$1
+		;;
         -chain_id | --chain_id | --chain)
 		shift
 		chain_id=$1
@@ -80,6 +83,6 @@ do
 	shift
 done
 
-echo python realtime/observe/tips.py run_xls_template $xls $template --pool_type $pool --day $day --mode $mode --time_str $time_str --operate $operate --ignore_cache $ignore_cache --chain_id $chain_id
-python realtime/observe/tips.py run_xls_template $xls $template --pool_type $pool --day $day --mode $mode --time_str $time_str --operate $operate --ignore_cache $ignore_cache --chain_id $chain_id
+echo python realtime/observe/tips.py run_xls_template $xls $template --pool_type $pool --day $day --mode $mode --time_str $time_str --operate $operate --ignore_cache $ignore_cache --chain_id $chain_id --bk_pool $bk_pool
+python realtime/observe/tips.py run_xls_template $xls $template --pool_type $pool --day $day --mode $mode --time_str $time_str --operate $operate --ignore_cache $ignore_cache --chain_id $chain_id --bk_pool $bk_pool
 
