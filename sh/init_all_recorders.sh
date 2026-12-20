@@ -20,3 +20,6 @@ python engine/caop/buyer/jtemp/collect_tool.py init_recorder $day
 echo python tool/collect_codes_tool.py init_recorder $day
 python tool/collect_codes_tool.py init_recorder $day
 
+echo python engine/caop/eif/collect_tool.py init_recorder $day
+python engine/caop/eif/collect_tool.py init_recorder $day
+
