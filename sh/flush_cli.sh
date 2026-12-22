@@ -142,12 +142,18 @@ fi
 # 特殊处理fronts fenbu
 if [[ $flush_type =~ "stage:" ]] || [[ $flush_type =~ "fronts_fenbu:" ]] || [[ $flush_type =~ "frontsfenbu:" ]] || [[ $can_be_fronts_fenbu == "1" ]] || [[ $is_fenbu_stager_kind == "1" ]] || [[ $can_be_stage == "1" ]]
 then
-	echo python realtime/flush_cli.py do_stage $type $flush_type --day $day --time_str $time_str2 --mode $mode --ignore_cache $ignore_cache --show_config $show_config --do_log $log --try_file $try_file --sort $sort --category $category
+	if [ $silent -ne 1 ]
+	then
+		echo python realtime/flush_cli.py do_stage $type $flush_type --day $day --time_str $time_str2 --mode $mode --ignore_cache $ignore_cache --show_config $show_config --do_log $log --try_file $try_file --sort $sort --category $category
+	fi
 	python realtime/flush_cli.py do_stage $type $flush_type --day $day --time_str $time_str2 --mode $mode --ignore_cache $ignore_cache --show_config $show_config --do_log $log --try_file $try_file --silent $silent --sort $sort --category $category
 
 elif [[ $is_operate == "1" ]]
 then
-	echo python realtime/flush_cli.py do_operate $type op:$flush_type --day $day --time_str $time_str2 --mode $mode --ignore_cache $ignore_cache
+	if [ $silent -ne 1 ]
+	then
+		echo python realtime/flush_cli.py do_operate $type op:$flush_type --day $day --time_str $time_str2 --mode $mode --ignore_cache $ignore_cache
+	fi
 	python realtime/flush_cli.py do_operate $type op:$flush_type --day $day --time_str $time_str2 --mode $mode --ignore_cache $ignore_cache
 
 elif [[ $flush_type =~ "op:" ]] || [[ $flush_type =~ "operate:" ]]
@@ -162,7 +168,10 @@ then
 
 elif [[ $is_eva == "1" ]] && [[ $operate == "info" ]]
 then
-	echo python realtime/flush_cli.py front_info $type $flush_type --day $day --time_str $time_str --mode $mode --do_log $log --open_file $open_file
+	if [ $silent -ne 1 ]
+	then
+		echo python realtime/flush_cli.py front_info $type $flush_type --day $day --time_str $time_str --mode $mode --do_log $log --open_file $open_file
+	fi
 	python realtime/flush_cli.py front_info $type $flush_type --day $day --time_str $time_str --mode $mode --do_log $log --open_file $open_file --silent $silent
 
 elif [[ $is_eva == "1" ]] && [[ $operate == "flush" ]]
