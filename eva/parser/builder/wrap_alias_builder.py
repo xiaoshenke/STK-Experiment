@@ -315,6 +315,8 @@ def build_wrap_alias_one(type,debug=False):
 		eva = try_parse_btw37(type)
 	elif type == 'btw48':
 		eva = try_parse_btw48(type)
+	elif type == 'rrup2_up0':
+		eva = try_parse_rrup2_up0(type)
 	elif type == 'rup1':
 		eva = try_parse_rup1(type)
 	elif type == 'rup2':
@@ -1440,6 +1442,12 @@ def try_parse_btw37(type):
 def try_parse_btw48(type):
 	from eva.alias.btws_1 import Btw48Eva
 	eva = Btw48Eva()
+	return eva
+
+# example: rrup2_up0
+def try_parse_rrup2_up0(type):
+	from eva.alias.rrups_1 import Rrup2Up0_1Eva
+	eva = Rrup2Up0_1Eva()
 	return eva
 
 # example: rup1

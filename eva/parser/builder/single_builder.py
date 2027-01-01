@@ -106,6 +106,9 @@ def build_single_one(type,debug=False):
 	elif name in [ 'izouqiang','izouq','izq' ]:
 		eva = try_parse_izouqiang(type)
 
+	elif name == 'fast_btw':
+		eva = try_parse_fast_btw(type)
+
 	elif name in [ 'pull_or_higher' ]:
 		eva = try_parse_pull_or_higher_eva(type)
 	elif name in [ 'xt_pull','xtpull','xt_npull','xtnpull' ]:
@@ -1079,6 +1082,11 @@ def try_parse_zhou2_pull_eva(type):
 def try_parse_zhou3_pull_eva(type):
 	from eva.list.pull.zhou3_pull_eva import Zhou3PullEva
 	return Zhou3PullEva()
+
+# example: fast_btw
+def try_parse_fast_btw(type):
+	from eva.list.fast_btw_eva import FastBtwEva
+	return FastBtwEva()
 
 # example: upshake:t2=
 def try_parse_upshake_eva(type):
